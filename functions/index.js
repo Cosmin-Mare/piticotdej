@@ -34,6 +34,12 @@ const COLLECTION_IMAGE_FIELD = {
 
 const IMAGE_WIDTHS = [400, 800, 1200];
 
+// Photo formats sharp may open: JPEG, PNG and WebP. The admin page converts every photo to JPEG.
+sharp.block({ operation: ["VipsForeignLoad"] });
+sharp.unblock({
+  operation: ["VipsForeignLoadJpegBuffer", "VipsForeignLoadPngBuffer", "VipsForeignLoadWebpBuffer"],
+});
+
 function firebaseDownloadUrl(bucketName, filePath, token) {
   return `https://firebasestorage.googleapis.com/v0/b/${bucketName}/o/${encodeURIComponent(filePath)}?alt=media&token=${token}`;
 }

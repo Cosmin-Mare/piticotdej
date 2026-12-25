@@ -1,12 +1,16 @@
 const { onDocumentUpdated, onDocumentDeleted } = require("firebase-functions/v2/firestore");
 const { onObjectFinalized } = require("firebase-functions/v2/storage");
 const { onSchedule } = require("firebase-functions/v2/scheduler");
+const { setGlobalOptions } = require("firebase-functions/v2/options");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const sharp = require("sharp");
 const { randomUUID } = require("crypto");
 const { runFirestoreBackup } = require("./backup");
+
+// At most 20 instances per function. Without this, a deploy resets the limit to Google's default.
+setGlobalOptions({ maxInstances: 20 });
 
 initializeApp();
 const db = getFirestore();

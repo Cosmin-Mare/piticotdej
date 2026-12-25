@@ -31,7 +31,7 @@ export default async function Proiecte() {
                   <span className={`ico ${p.tint}`} style={{ margin: 0 }}><Icon name={p.icon} /></span>
                   <span className="tag">{p.status}</span>
                 </div>
-                <h3>{p.title}</h3>
+                <h2 className="h3">{p.title}</h2>
                 <p>{p.text}</p>
               </article>
             ))}
@@ -70,7 +70,7 @@ export default async function Proiecte() {
         .proj { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-xs); transition: transform 0.25s, box-shadow 0.25s; }
         .proj:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
         .proj-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .proj h3 { margin-bottom: 8px; }
+        .proj h2 { margin-bottom: 8px; }
         .proj p { color: var(--ink-soft); margin: 0; font-size: 0.93rem; }
         .partners { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
         .partner { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 14px 28px; font-weight: 500; color: var(--ink-soft); box-shadow: var(--shadow-xs); }

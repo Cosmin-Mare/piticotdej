@@ -30,7 +30,7 @@ export default async function Gdpr() {
           <article className="prose reveal">
             {page.sections.map((s, i) => (
               <div key={s.id || i} id={s.id} className="gd-block">
-                <h3>{s.title}</h3>
+                <h2 className="h3">{s.title}</h2>
                 {s.paragraphs.map((para, j) => <p key={j}>{para}</p>)}
                 {s.list?.length > 0 && (
                   <ul>{s.list.map((li, j) => <li key={j}>{li}</li>)}</ul>
@@ -39,7 +39,7 @@ export default async function Gdpr() {
             ))}
 
             <div className="gd-contact">
-              <h3>{page.gdContact.title}</h3>
+              <h2 className="h3">{page.gdContact.title}</h2>
               <p>{page.gdContact.lead}</p>
               <p>
                 ✉️ <a href={`mailto:${site.email}`}>{site.email}</a><br />
@@ -59,7 +59,7 @@ export default async function Gdpr() {
         .gdpr { max-width: 800px; }
         .gd-block { margin-bottom: 30px; }
         .gd-contact { background: var(--sand); border-radius: var(--radius-lg); padding: 30px; margin-top: 20px; }
-        .gd-contact h3 { margin-top: 0; }
+        .gd-contact h2 { margin-top: 0; }
         .gd-contact a { color: var(--clay-deep); font-weight: 500; }
         .gd-note { font-size: 0.85rem; color: var(--muted); margin-top: 24px; }
       ` }} />

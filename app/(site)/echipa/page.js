@@ -40,7 +40,7 @@ export default async function Echipa() {
                   )}
                 </div>
                 <div className="m-body">
-                  <h3>{t.name}</h3>
+                  <h2 className="h3">{t.name}</h2>
                   <span className="tag">{t.role}</span>
                   <p>{t.note}</p>
                 </div>
@@ -86,8 +86,8 @@ export default async function Echipa() {
         .member:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
         .m-photo { height: 150px; display: grid; place-items: center; color: rgba(255,255,255,0.85); overflow: hidden; }
         .m-body { padding: 24px 26px 28px; }
-        .m-body h3 { margin-bottom: 10px; font-size: 1.2rem; }
-        .m-body .tag { margin-bottom: 13px; background: var(--sky-soft); color: var(--sky); }
+        .m-body h2 { margin-bottom: 10px; font-size: 1.2rem; }
+        .m-body .tag { margin-bottom: 13px; background: var(--sky-soft); color: #38719e; }
         .m-body p { color: var(--ink-soft); margin: 0; font-size: 0.92rem; }
         .stat { text-align: center; padding: 14px; }
         .stat-num { display: block; font-family: var(--font-display); font-weight: 400; font-size: 2.5rem; color: var(--clay-deep); }

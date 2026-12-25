@@ -43,7 +43,7 @@ export default async function Anunturi() {
                   </div>
                   <div className="news-body">
                     <span className="tag">{n.cat}</span>
-                    <h3>{n.title}</h3>
+                    <h2 className="h3">{n.title}</h2>
                     {n.html ? (
                       <div className="news-text" dangerouslySetInnerHTML={{ __html: n.html }} />
                     ) : (
@@ -57,7 +57,7 @@ export default async function Anunturi() {
 
           <aside className="news-side">
             <div className="side-card reveal">
-              <h3><Icon name="bell" size={20} /> {page.pinnedTitle}</h3>
+              <h2 className="h3"><Icon name="bell" size={20} /> {page.pinnedTitle}</h2>
               <ul>
                 {page.pinned.map((p, i) => <li key={i}>{p}</li>)}
               </ul>
@@ -75,14 +75,14 @@ export default async function Anunturi() {
         .news-date strong { display: block; font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: var(--clay-deep); }
         .news-body { padding: 6px 8px 6px 0; align-self: center; }
         .news-body .tag { background: var(--clay-soft); color: var(--clay-deep); }
-        .news-body h3 { margin: 12px 0 6px; font-size: 1.25rem; }
+        .news-body h2 { margin: 12px 0 6px; font-size: 1.25rem; }
         .news-body p, .news-text { color: var(--ink-soft); margin: 0 0 12px; font-size: 0.95rem; }
         .news-text ul { padding-left: 1.2em; margin: 0.5em 0; }
         .news-text a { color: var(--clay-deep); }
         .news-side { display: grid; gap: 20px; position: sticky; top: 100px; }
         .side-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-xs); }
-        .side-card h3 { font-size: 1.15rem; display: flex; align-items: center; gap: 9px; }
-        .side-card h3 svg { color: var(--clay-deep); }
+        .side-card h2 { font-size: 1.15rem; display: flex; align-items: center; gap: 9px; }
+        .side-card h2 svg { color: var(--clay-deep); }
         .side-card ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 13px; }
         .side-card li { color: var(--ink-soft); font-size: 0.92rem; padding-left: 18px; position: relative; }
         .side-card li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--clay); }

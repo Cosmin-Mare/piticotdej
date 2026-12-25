@@ -5,11 +5,8 @@ import CmsImage from "@/components/CmsImage";
 import { fetchPageContentServer } from "@/lib/cms/page-content-server";
 import { getPublicAnunturi } from "@/lib/cms/public-data";
 import { buildAnunturiJsonLd, pageMetadata } from "@/lib/seo";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 export const metadata = pageMetadata("anunturi");
-
-export const revalidate = REVALIDATE;
 
 export default async function Anunturi() {
   const [page, news] = await Promise.all([

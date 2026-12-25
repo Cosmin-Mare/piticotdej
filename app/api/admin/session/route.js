@@ -76,6 +76,7 @@ export async function POST(request) {
 }
 
 export async function DELETE() {
-  cookies().set(clearSessionCookieOptions());
+  const cookieStore = await cookies();
+  cookieStore.set(clearSessionCookieOptions());
   return NextResponse.json({ ok: true });
 }

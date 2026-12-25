@@ -2,7 +2,7 @@
 
 export const dynamic = "force-dynamic";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import AdminShell from "@/components/admin/AdminShell";
 import RichTextEditor from "@/components/admin/RichTextEditor";
@@ -49,9 +49,12 @@ export default function AdminAnuntEditPage() {
   const imagineUrlRef = useRef(imagineUrl);
   const dirtyRef = useRef(false);
 
-  titluRef.current = titlu;
-  continutRef.current = continut;
-  imagineUrlRef.current = imagineUrl;
+  // The autosave timer reads the latest values from here.
+  useLayoutEffect(() => {
+    titluRef.current = titlu;
+    continutRef.current = continut;
+    imagineUrlRef.current = imagineUrl;
+  }, [titlu, continut, imagineUrl]);
 
   const loadAnunt = useCallback(async () => {
     const data = await fetchAnunt(id);

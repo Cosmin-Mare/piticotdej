@@ -2,10 +2,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import LocalBusinessJsonLd from "@/components/LocalBusinessJsonLd";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 /** ISR for all public marketing pages in this route group. */
-export const revalidate = REVALIDATE;
+// Daily rebuild of every public page (lib/cms/isr.js). Next.js needs a plain number here, not an import.
+export const revalidate = 86400;
 
 export default function SiteLayout({ children }) {
   return (

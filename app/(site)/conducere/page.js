@@ -4,11 +4,8 @@ import CmsImage from "@/components/CmsImage";
 import { fetchPageContentServer } from "@/lib/cms/page-content-server";
 import { getPublicConducereLeaders, getPublicMembriConsiliu } from "@/lib/cms/public-data";
 import { pageMetadata } from "@/lib/seo";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 export const metadata = pageMetadata("conducere");
-
-export const revalidate = REVALIDATE;
 
 export default async function Conducere() {
   const [leaders, councilFromDb, pageContent] = await Promise.all([
@@ -79,8 +76,8 @@ export default async function Conducere() {
             <div className="ca-row ca-head">
               <span>Membru</span><span>Calitate</span><span>Reprezintă</span>
             </div>
-            {council.map((c) => (
-              <div key={c.role + c.name} className="ca-row">
+            {council.map((c, i) => (
+              <div key={`${c.role}-${c.name}-${i}`} className="ca-row">
                 <span className="ca-member">
                   {c.image ? (
                     <span className="ca-avatar">

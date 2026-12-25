@@ -4,11 +4,8 @@ import PageHero from "@/components/PageHero";
 import ContactForm from "./ContactForm";
 import { sanitizeFormNoteHtml } from "@/lib/sanitize";
 import { pageMetadata } from "@/lib/seo";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 export const metadata = pageMetadata("contact");
-
-export const revalidate = REVALIDATE;
 
 export default async function Contact() {
   const [site, page] = await Promise.all([

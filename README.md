@@ -22,7 +22,7 @@ Website and content management system for Grădinița Piticot, a kindergarten in
 ```
 Browser ──► Next.js on Vercel (fra1)
               ├─ Public pages (ISR, revalidated on content change)
-              ├─ Edge middleware: verifies the admin session cookie (jose)
+              ├─ Proxy (proxy.js): verifies the admin session cookie (jose)
               └─ API routes: session, contact form (rate-limited)
                      │
                      ▼
@@ -38,13 +38,13 @@ Browser ──► Next.js on Vercel (fra1)
 
 **Security**
 - Firestore and Storage rules check roles and validate every field (types, allowed keys, HTTPS-only URLs)
-- Admin routes are guarded twice: in edge middleware and in the client `AdminGuard`
+- Admin routes are guarded twice: in `proxy.js` and in the client `AdminGuard`
 - User HTML is sanitised with `sanitize-html`; the contact form is rate-limited
 - Optional Firebase App Check with reCAPTCHA
 
 ## Stack
 
-Next.js 14 (App Router) · React 18 · Firebase (Auth, Firestore, Storage, Cloud Functions) · TipTap · sharp · Vercel · GitHub Actions
+Next.js 16 (App Router) · React 19 · Firebase (Auth, Firestore, Storage, Cloud Functions) · TipTap · sharp · Vercel · GitHub Actions
 
 ## Running locally
 

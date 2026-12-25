@@ -3,11 +3,8 @@ import Icon from "@/components/Icon";
 import { fetchPageContentServer } from "@/lib/cms/page-content-server";
 import { getPublicDocumenteGrouped } from "@/lib/cms/public-data";
 import { pageMetadata } from "@/lib/seo";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 export const metadata = pageMetadata("documente");
-
-export const revalidate = REVALIDATE;
 
 export default async function Documente() {
   const [page, groups] = await Promise.all([

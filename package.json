@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "seed:firebase": "node scripts/seed-firestore.mjs",
     "seed:site": "node scripts/seed-site-settings.mjs",
     "setup:backup-bucket": "node scripts/setup-backup-bucket.mjs",
@@ -20,12 +20,12 @@
     "@tiptap/react": "^2.11.5",
     "@tiptap/starter-kit": "^2.11.5",
     "browser-image-compression": "^2.0.2",
-    "firebase": "^12.14.0",
+    "firebase": "^13.5.1",
     "firebase-admin": "^14.0.0",
     "jose": "^4.15.9",
-    "next": "^14.2.35",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sanitize-html": "^2.17.5"
   },
   "overrides": {
@@ -36,8 +36,8 @@
   "devDependencies": {
     "@google-cloud/storage": "^7.15.0",
     "dotenv": "^17.4.2",
-    "eslint": "^8.57.1",
-    "eslint-config-next": "^14.2.35"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3"
   },
   "browserslist": [
     "chrome >= 111",

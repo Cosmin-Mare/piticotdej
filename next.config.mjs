@@ -1,3 +1,7 @@
+// Uploaded photos live in the site's own Firebase Storage bucket. The image service may fetch nothing else.
+const storageBucket =
+  process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "piticotdej.firebasestorage.app";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -14,12 +18,12 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "storage.googleapis.com",
-        pathname: "/**",
+        pathname: `/${storageBucket}/**`,
       },
       {
         protocol: "https",
         hostname: "firebasestorage.googleapis.com",
-        pathname: "/**",
+        pathname: `/v0/b/${storageBucket}/o/**`,
       },
     ],
   },

@@ -4,11 +4,8 @@ import CmsImage from "@/components/CmsImage";
 import { fetchPageContentServer } from "@/lib/cms/page-content-server";
 import { getPublicEchipaTeam } from "@/lib/cms/public-data";
 import { pageMetadata } from "@/lib/seo";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 export const metadata = pageMetadata("echipa");
-
-export const revalidate = REVALIDATE;
 
 export default async function Echipa() {
   const [team, content] = await Promise.all([

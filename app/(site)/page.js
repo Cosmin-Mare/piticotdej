@@ -10,13 +10,10 @@ import {
   getPublicHomeTestimonialsWithFallback,
   getPublicGaleriePoze,
 } from "@/lib/cms/public-data";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 import hero from "@/public/img/hands.jpg";
 import building from "@/public/img/building.jpg";
 import p13 from "@/public/img/p13.jpg";
-
-export const revalidate = REVALIDATE;
 
 export default async function Home() {
   const [site, content, groups, day, testimonials, galleryAll] = await Promise.all([
@@ -65,6 +62,7 @@ export default async function Home() {
                 src={hero}
                 alt="Copil bucuros la Grădinița Piticot Dej"
                 priority
+                fetchPriority="high"
                 placeholder="blur"
                 quality={70}
                 sizes="(max-width:940px) 92vw, 560px"

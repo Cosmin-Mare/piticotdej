@@ -4,11 +4,8 @@ import CmsImage from "@/components/CmsImage";
 import { fetchPageContentServer } from "@/lib/cms/page-content-server";
 import { getPublicConducereLeaders, getPublicMembriConsiliu } from "@/lib/cms/public-data";
 import { pageMetadata } from "@/lib/seo";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 export const metadata = pageMetadata("conducere");
-
-export const revalidate = REVALIDATE;
 
 export default async function Conducere() {
   const [leaders, councilFromDb, pageContent] = await Promise.all([

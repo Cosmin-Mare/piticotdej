@@ -5,14 +5,17 @@ const storageBucket =
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  experimental: {
-    serverComponentsExternalPackages: ["firebase-admin"],
-  },
+  serverExternalPackages: ["firebase-admin"],
+  // This folder is the whole project, even when a parent folder has its own package-lock.json.
+  turbopack: { root: import.meta.dirname },
+  outputFileTracingRoot: import.meta.dirname,
   images: {
     formats: ["image/avif", "image/webp"],
     // Prefer sizes that match real display widths on this marketing site.
     deviceSizes: [640, 750, 828, 1080, 1200],
     imageSizes: [32, 48, 64, 96, 128, 256, 384],
+    // Every photo on the site is requested at quality 70; anything else is refused.
+    qualities: [70],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       {

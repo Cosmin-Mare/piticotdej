@@ -27,6 +27,7 @@ export default function PageHero({ kicker, title, lead, crumb, crumbPath, image,
                 sizes="(max-width:940px) 92vw, 520px"
                 quality={70}
                 priority
+                fetchPriority="high"
                 placeholder={typeof image === "object" ? "blur" : undefined}
               />
             </div>

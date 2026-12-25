@@ -3,11 +3,8 @@ import GalerieGrid from "@/components/GalerieGrid";
 import { fetchPageContentServer } from "@/lib/cms/page-content-server";
 import { getPublicGaleriePoze } from "@/lib/cms/public-data";
 import { pageMetadata } from "@/lib/seo";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 export const metadata = pageMetadata("galerie");
-
-export const revalidate = REVALIDATE;
 
 export default async function Galerie() {
   const [content, photos] = await Promise.all([

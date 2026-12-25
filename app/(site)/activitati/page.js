@@ -30,7 +30,7 @@ export default async function Activitati() {
             {domains.map((d, i) => (
               <article key={`${d.title}-${i}`} className="card reveal" style={{ transitionDelay: `${i * 50}ms` }}>
                 <div className={`ico ${d.tint}`}><Icon name={d.icon} /></div>
-                <h3>{d.title}</h3>
+                <h2 className="h3">{d.title}</h2>
                 <p style={{ color: "var(--ink-soft)", margin: 0 }}>{d.text}</p>
               </article>
             ))}

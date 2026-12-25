@@ -36,7 +36,7 @@ export default async function Program() {
             {page.progCards.map((c, i) => (
               <article key={`${c.title}-${i}`} className="prog-card reveal">
                 <div className={`ico ${c.tint}`}><Icon name={c.icon} /></div>
-                <h3>{c.title}</h3>
+                <h2 className="h3">{c.title}</h2>
                 <p className="prog-time">{c.time}</p>
                 <p>{c.text}</p>
               </article>

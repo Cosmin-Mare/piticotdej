@@ -27,7 +27,7 @@ export default async function Footer() {
 
           {cols.map((c) => (
             <div key={c.title} className="ft-col">
-              <h4>{c.title}</h4>
+              <h2>{c.title}</h2>
               {c.links.map((l) => (
                 <Link key={l.href} href={l.href}>{l.label}</Link>
               ))}
@@ -35,7 +35,7 @@ export default async function Footer() {
           ))}
 
           <div className="ft-col">
-            <h4>Program</h4>
+            <h2>Program</h2>
             <span className="ft-line">{site.schedule}</span>
             <Link href="/contact" className="btn btn-light ft-btn">
               Programează o vizită <Icon name="arrow" size={17} />
@@ -55,7 +55,7 @@ export default async function Footer() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         .ft { background: #15151a; color: #b4b4bd; padding: 72px 0 28px; margin-top: 0; }
-        .ft h4 { color: #fff; font-family: var(--font-body); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px; }
+        .ft h2 { color: #fff; font-family: var(--font-body); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px; }
         .ft-top { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,0.08); }
         .ft-logo { display: inline-block; opacity: 0.95; }
         .ft-about { margin: 20px 0; max-width: 36ch; color: #91919b; font-size: 0.95rem; }
@@ -69,7 +69,7 @@ export default async function Footer() {
         .ft-line { color: #91919b; font-size: 0.93rem; }
         .ft-col a.ft-btn { align-self: flex-start; margin-top: 4px; color: var(--ink); }
         .ft-col a.ft-btn:hover { color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow); }
-        .ft-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 26px; font-size: 0.85rem; color: #71717a; }
+        .ft-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 26px; font-size: 0.85rem; color: #81818a; }
         .ft-links { display: inline-flex; gap: 10px; }
         .ft-links a:hover { color: var(--clay); }
         @media (max-width: 880px) { .ft-top { grid-template-columns: 1fr 1fr; gap: 30px; } }

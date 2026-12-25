@@ -47,7 +47,8 @@ service cloud.firestore {
         || (field is string
           && field.size() <= 2048
           && (field.matches('https://www\\.google\\.com/maps/embed.*')
-            || field.matches('https://google\\.com/maps/embed.*')));
+            || field.matches('https://google\\.com/maps/embed.*')
+            || field.matches('https://(www\\.)?google\\.com/maps\\?([^\\s]*&)?output=embed(&[^\\s]*)?')));
     }
 
     // ── Users (admin-only management) ────────────────────────────────────────
@@ -68,13 +69,15 @@ service cloud.firestore {
           'ani_traditie', 'nr_grupe', 'nr_sectii',
           'nume_complet', 'nume_scurt', 'tagline', 'meta_description',
           'descriere_footer', 'text_credit', 'text_credit_url',
-          'maps_query', 'maps_embed',
+          'maps_query', 'maps_embed', 'same_as',
           'updatedBy', 'updatedAt'
         ])
         && isNonEmptyString(request.resource.data.telefon)
         && isNonEmptyString(request.resource.data.email)
         && optionalHttpsUrl(request.resource.data.text_credit_url)
         && optionalMapsEmbed(request.resource.data.maps_embed)
+        && request.resource.data.get('same_as', []) is list
+        && request.resource.data.get('same_as', []).size() <= 20
         && request.resource.data.updatedBy == request.auth.token.email
         && request.resource.data.updatedAt is timestamp;
 

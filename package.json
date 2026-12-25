@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "seed:firebase": "node scripts/seed-firestore.mjs",
     "seed:site": "node scripts/seed-site-settings.mjs",
     "setup:backup-bucket": "node scripts/setup-backup-bucket.mjs",
@@ -23,7 +23,7 @@
     "firebase": "^12.14.0",
     "firebase-admin": "^14.0.0",
     "jose": "^4.15.9",
-    "next": "^15.5.31",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sanitize-html": "^2.17.5"
@@ -36,8 +36,8 @@
   "devDependencies": {
     "@google-cloud/storage": "^7.15.0",
     "dotenv": "^17.4.2",
-    "eslint": "^8.57.1",
-    "eslint-config-next": "^15.5.31"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3"
   },
   "browserslist": [
     "chrome >= 111",

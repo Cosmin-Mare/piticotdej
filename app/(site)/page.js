@@ -61,7 +61,7 @@ export default async function Home() {
               <Image
                 src={hero}
                 alt="Copil bucuros la Grădinița Piticot Dej"
-                priority
+                preload
                 fetchPriority="high"
                 placeholder="blur"
                 quality={70}

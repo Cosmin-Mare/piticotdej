@@ -12,7 +12,7 @@ export default function Logo({ height = 30, invert = false, priority = false }) 
       alt="Grădinița Piticot Dej"
       height={height}
       width={Math.round(height * (logo.width / logo.height))}
-      priority={priority}
+      preload={priority}
       fetchPriority={priority ? "high" : undefined}
       unoptimized
       style={invert ? { filter: "brightness(0) invert(1)" } : undefined}

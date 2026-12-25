@@ -93,8 +93,9 @@ for (const collection of VERSIONED_COLLECTIONS) {
 
 /**
  * On original.jpg upload: convert to WebP at 400/800/1200px, update Firestore URL field.
+ * Memory rises over the first ten or so photos, then stays level. The default 256 MiB is too little.
  */
-exports.processUploadedImage = onObjectFinalized(async (event) => {
+exports.processUploadedImage = onObjectFinalized({ memory: "512MiB" }, async (event) => {
   const filePath = event.data.name;
   const contentType = event.data.contentType || "";
 

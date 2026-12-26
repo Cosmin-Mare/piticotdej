@@ -1,12 +1,16 @@
 const { onDocumentUpdated, onDocumentDeleted } = require("firebase-functions/v2/firestore");
 const { onObjectFinalized } = require("firebase-functions/v2/storage");
 const { onSchedule } = require("firebase-functions/v2/scheduler");
+const { setGlobalOptions } = require("firebase-functions/v2/options");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const sharp = require("sharp");
 const { randomUUID } = require("crypto");
 const { runFirestoreBackup } = require("./backup");
+
+// At most 20 instances per function. Without this, a deploy resets the limit to Google's default.
+setGlobalOptions({ maxInstances: 20 });
 
 initializeApp();
 const db = getFirestore();
@@ -33,6 +37,12 @@ const COLLECTION_IMAGE_FIELD = {
 };
 
 const IMAGE_WIDTHS = [400, 800, 1200];
+
+// Photo formats sharp may open: JPEG, PNG and WebP. The admin page converts every photo to JPEG.
+sharp.block({ operation: ["VipsForeignLoad"] });
+sharp.unblock({
+  operation: ["VipsForeignLoadJpegBuffer", "VipsForeignLoadPngBuffer", "VipsForeignLoadWebpBuffer"],
+});
 
 function firebaseDownloadUrl(bucketName, filePath, token) {
   return `https://firebasestorage.googleapis.com/v0/b/${bucketName}/o/${encodeURIComponent(filePath)}?alt=media&token=${token}`;
@@ -87,8 +97,10 @@ for (const collection of VERSIONED_COLLECTIONS) {
 
 /**
  * On original.jpg upload: convert to WebP at 400/800/1200px, update Firestore URL field.
+ * Memory climbs as one instance handles more photos: about 330 MiB after 30 in a row on the live site.
+ * The default 256 MiB is too little.
  */
-exports.processUploadedImage = onObjectFinalized(async (event) => {
+exports.processUploadedImage = onObjectFinalized({ memory: "512MiB" }, async (event) => {
   const filePath = event.data.name;
   const contentType = event.data.contentType || "";
 

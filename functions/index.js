@@ -7,6 +7,7 @@ const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const sharp = require("sharp");
 const { randomUUID } = require("crypto");
+const { setTimeout: sleep } = require("timers/promises");
 const { runFirestoreBackup } = require("./backup");
 
 // At most 20 instances per function. Without this, a deploy resets the limit to Google's default.
@@ -48,6 +49,40 @@ function firebaseDownloadUrl(bucketName, filePath, token) {
   return `https://firebasestorage.googleapis.com/v0/b/${bucketName}/o/${encodeURIComponent(filePath)}?alt=media&token=${token}`;
 }
 
+/** Names of the files an upload leaves in uploads/<collection>/<docId>/. */
+function uploadedFileNames(collection) {
+  if (COLLECTION_IMAGE_FIELD[collection]) {
+    return ["original.jpg", ...IMAGE_WIDTHS.map((width) => `${width}.webp`)];
+  }
+  return collection === "documente" ? ["document.pdf"] : [];
+}
+
+/** Deletes a file if it is there. The storage library does not repeat a failed delete, so this tries three times. */
+async function deleteFile(file) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      await file.delete({ ignoreNotFound: true });
+      return;
+    } catch (err) {
+      if (attempt === 3) throw err;
+      await sleep(attempt * 1000);
+    }
+  }
+}
+
+/** Removes a record's photo, in all sizes, or its PDF. */
+async function deleteUploads(collection, docId) {
+  const files = uploadedFileNames(collection).map((name) =>
+    bucket.file(`uploads/${collection}/${docId}/${name}`)
+  );
+  const results = await Promise.allSettled(files.map((file) => deleteFile(file)));
+
+  const failed = results.flatMap((result, i) =>
+    result.status === "rejected" ? [`${files[i].name} (${result.reason.message})`] : []
+  );
+  if (failed.length > 0) throw new Error(`Could not remove ${failed.join(", ")}`);
+}
+
 function makeUpdateHandler(collection) {
   return onDocumentUpdated(`${collection}/{docId}`, async (event) => {
     const before = event.data.before.data();
@@ -87,6 +122,10 @@ function makeDeleteHandler(collection) {
           savedBy: deleted.updatedBy || null,
         },
       });
+
+    // This event can arrive late. If the record exists again by then, its files must stay.
+    const current = await db.collection(collection).doc(docId).get();
+    if (!current.exists) await deleteUploads(collection, docId);
   });
 }
 
@@ -97,6 +136,7 @@ for (const collection of VERSIONED_COLLECTIONS) {
 
 /**
  * On original.jpg upload: convert to WebP at 400/800/1200px, update Firestore URL field.
+ * If the record was deleted in the meantime, remove the files instead.
  * Memory climbs as one instance handles more photos: about 330 MiB after 30 in a row on the live site.
  * The default 256 MiB is too little.
  */
@@ -115,7 +155,14 @@ exports.processUploadedImage = onObjectFinalized({ memory: "512MiB" }, async (ev
   }
 
   const file = bucket.file(filePath);
-  const [buffer] = await file.download();
+  let buffer;
+  try {
+    [buffer] = await file.download();
+  } catch (err) {
+    if (err.code !== 404) throw err;
+    console.warn(`Nothing to convert, ${filePath} is gone`);
+    return;
+  }
   const sharedToken = randomUUID();
 
   const uploads = IMAGE_WIDTHS.map(async (width) => {
@@ -149,16 +196,21 @@ exports.processUploadedImage = onObjectFinalized({ memory: "512MiB" }, async (ev
 
   const docRef = db.collection(collection).doc(docId);
   const snap = await docRef.get();
-  const updatedBy = snap.exists ? snap.data().updatedBy || "system" : "system";
+  const updatedBy = snap.data()?.updatedBy || "system";
 
-  await docRef.set(
-    {
+  try {
+    // Unlike set(), update() never creates the record.
+    await docRef.update({
       [imageField]: publicUrl,
       updatedAt: FieldValue.serverTimestamp(),
       updatedBy,
-    },
-    { merge: true }
-  );
+    });
+  } catch (err) {
+    if (err.code !== 5) throw err; // 5: no such record
+    await deleteUploads(collection, docId);
+    console.log(`Removed the photo of deleted record ${collection}/${docId}`);
+    return;
+  }
 
   try {
     await file.delete();

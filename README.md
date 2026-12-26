@@ -33,6 +33,7 @@ Browser ──► Next.js on Vercel (fra1)
               └─ Cloud Functions
                    ├─ processUploadedImage: converts uploads to WebP at 400/800/1200 px with sharp
                    ├─ version snapshots on every update and delete (restorable from the admin)
+                   ├─ file cleanup: deleting a record also removes its photos or PDF
                    └─ nightlyFirestoreBackup: daily export at 03:00
 ```
 

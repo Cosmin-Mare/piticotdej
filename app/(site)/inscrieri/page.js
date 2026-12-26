@@ -2,6 +2,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Icon from "@/components/Icon";
 import hands from "@/public/img/hands.jpg";
+import { hasDocumentFile } from "@/lib/cms/documents";
 import { fetchPageContentServer } from "@/lib/cms/page-content-server";
 import { pageMetadata } from "@/lib/seo";
 
@@ -9,6 +10,7 @@ export const metadata = pageMetadata("inscrieri");
 
 export default async function Inscrieri() {
   const page = await fetchPageContentServer("inscrieri");
+  const hasForm = hasDocumentFile(page.cerereTip?.pdfUrl);
 
   return (
     <>
@@ -37,8 +39,8 @@ export default async function Inscrieri() {
             <aside className="docs-needed">
               <h3>{page.docsTitle}</h3>
               <ul>
-                <li className={page.cerereTip?.pdfUrl ? "doc-link" : undefined}>
-                  {page.cerereTip?.pdfUrl ? (
+                <li className={hasForm ? "doc-link" : undefined}>
+                  {hasForm ? (
                     <a href={page.cerereTip.pdfUrl} target="_blank" rel="noopener noreferrer">
                       <Icon name="doc" size={18} />
                       <span>{page.cerereTip.title}</span>

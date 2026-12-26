@@ -1444,6 +1444,23 @@
   letter-spacing: 0.08em;
 }
 
+.admin-change-preview .pv-doc-missing {
+  background: none;
+  border-style: dashed;
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+
+.admin-change-preview .pv-doc-missing .pv-doc-ico {
+  color: var(--muted);
+}
+
+.admin-change-preview .pv-doc-soon {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .admin-change-preview .pv-gallery {
   margin: 0;
   max-width: 200px;

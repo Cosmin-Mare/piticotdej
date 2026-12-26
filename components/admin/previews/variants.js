@@ -186,12 +186,15 @@ export function TestimonialPreview({ text, nume, relatie }) {
   );
 }
 
-export function DocPreview({ titlu }) {
+export function DocPreview({ titlu, hasFile }) {
   return (
-    <div className="pv-doc">
+    <div className={hasFile ? "pv-doc" : "pv-doc pv-doc-missing"}>
       <span className="pv-doc-ico"><Icon name="doc" size={20} /></span>
-      <span>{titlu || "Document"}</span>
-      <span className="pv-doc-tag">PDF</span>
+      <div>
+        {titlu || "Document"}
+        {!hasFile && <div className="pv-doc-soon">Nepublicat încă</div>}
+      </div>
+      {hasFile && <span className="pv-doc-tag">PDF</span>}
     </div>
   );
 }

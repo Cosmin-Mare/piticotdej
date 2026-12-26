@@ -305,6 +305,7 @@ export default function ExtraPageEditor({ pageId }) {
               currentUrl={data.cerereTip.pdfUrl}
               onChange={(url) => setData((p) => ({ ...p, cerereTip: { ...p.cerereTip, pdfUrl: url } }))}
               label="Formular PDF"
+              noFileText="Niciun fișier — pe site va apărea doar titlul, fără link."
               where="Înscrieri → descărcare cerere tip"
             />
           </div>

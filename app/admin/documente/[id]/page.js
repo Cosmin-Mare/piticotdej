@@ -17,7 +17,7 @@ import { isAdminRole } from "@/lib/cms/constants";
 import {
   DOCUMENT_CATEGORIES,
   DEFAULT_DOCUMENT_CATEGORY,
-  EMPTY_DOCUMENT_HREF,
+  hasDocumentFile,
   normalizeDocumentHref,
 } from "@/lib/cms/documents";
 
@@ -89,6 +89,7 @@ export default function AdminDocumenteEditPage() {
     return <AdminShell title="Editare document" backHref="/admin/documente"><p className="admin-msg err">Documentul nu a fost găsit.</p></AdminShell>;
   }
 
+  const hasFile = hasDocumentFile(data.fisier_url);
   const categorie = data.categorie || DEFAULT_DOCUMENT_CATEGORY;
   const categoryOptions = DOCUMENT_CATEGORIES.includes(categorie)
     ? DOCUMENT_CATEGORIES
@@ -108,9 +109,9 @@ export default function AdminDocumenteEditPage() {
         userEmail={user?.email}
         onRestore={load}
         getPreview={(v) => v.titlu || "document"}
-        previewWhere="Pagina Documente → card PDF din categorie"
+        previewWhere="Pagina Documente → cardul din categorie"
         previewHref="/documente"
-        preview={<DocPreview titlu={data.titlu} />}
+        preview={<DocPreview titlu={data.titlu} hasFile={hasFile} />}
       >
         <FormField label="Titlu document" required where="Pagina Documente → numele afișat pe card">
           <input type="text" value={data.titlu || ""} onChange={(e) => setData((p) => ({ ...p, titlu: e.target.value }))} />
@@ -124,19 +125,20 @@ export default function AdminDocumenteEditPage() {
           docId={id}
           currentUrl={data.fisier_url || ""}
           onChange={(url) => setData((p) => ({ ...p, fisier_url: url }))}
+          noFileText="Niciun fișier — pe site, documentul va apărea fără link, cu textul „Nepublicat încă”."
           where="Pagina Documente → link la descărcare"
         />
         <FormField
           label="Sau link extern"
-          hint={`Opțional — lasă gol sau folosește ${EMPTY_DOCUMENT_HREF} dacă încă nu există fișier. Poți pune un link (ex: Google Drive).`}
+          hint="Opțional — poți pune un link (ex: Google Drive). Lasă gol dacă încă nu există fișier."
           where="Pagina Documente → link la descărcare"
         >
           <input
             type="text"
             inputMode="url"
-            value={data.fisier_url || ""}
+            value={hasFile ? data.fisier_url : ""}
             onChange={(e) => setData((p) => ({ ...p, fisier_url: e.target.value }))}
-            placeholder={`${EMPTY_DOCUMENT_HREF} sau https://...`}
+            placeholder="https://..."
           />
         </FormField>
       </ItemEditLayout>

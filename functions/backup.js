@@ -3,11 +3,13 @@ const COLLECTIONS = [
   "continut_pagini",
   "anunturi",
   "membri_echipa",
+  "membri_consiliu",
   "galerie_poze",
   "documente",
   "grupe",
   "program_zilnic",
   "testimoniale",
+  "contact_messages",
   "activity_log",
   "users",
 ];

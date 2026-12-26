@@ -9,6 +9,7 @@ const COLLECTIONS = [
   "grupe",
   "program_zilnic",
   "testimoniale",
+  "contact_messages",
   "activity_log",
   "users",
 ];

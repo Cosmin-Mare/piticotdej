@@ -11,7 +11,7 @@ export default function AdminGuard({ children }) {
 
   if (isLogin) return children;
 
-  // Middleware already validated the session cookie before this page loads.
+  // proxy.js already validated the session cookie before this page loads.
   // Wait for Firebase client auth to restore — don't redirect to login here,
   // which caused double-login loops on mobile when restore was slow.
   if (loading) {

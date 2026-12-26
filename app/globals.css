@@ -2,7 +2,7 @@
   /* Light, modern palette — ink/white base with pink + blue accents */
   --ink: #18181c;
   --ink-soft: #68686f;
-  --muted: #a4a4ae;
+  --muted: #6d6d7b;
   --line: #ececef;
   --line-strong: #dedee5;
   --paper: #ffffff;
@@ -12,7 +12,7 @@
 
   /* Primary brand — dusty pink */
   --clay: #e0789f;
-  --clay-deep: #c75c84;
+  --clay-deep: #b73f6c;
   --clay-soft: #fbeaf0;
 
   /* Supporting accents — muted pinks & blues, used sparingly for category tints */
@@ -70,7 +70,7 @@ h1, h2, h3, h4 {
 
 h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); font-weight: 400; }
 h2 { font-size: clamp(2rem, 3.8vw, 3rem); }
-h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 400; }
+h3, .h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 400; }
 
 p { margin: 0 0 1rem; }
 a { color: inherit; text-decoration: none; }
@@ -267,7 +267,7 @@ img { max-width: 100%; display: block; }
 .skip-link:focus { top: 14px; }
 
 .prose p { color: var(--ink-soft); }
-.prose h3 { margin-top: 1.7em; }
+.prose .h3 { margin-top: 1.7em; }
 .prose ul { color: var(--ink-soft); padding-left: 1.1em; }
 .prose li { margin-bottom: 0.5em; }
 .prose a { color: var(--clay-deep); font-weight: 600; }

@@ -71,7 +71,7 @@ export function AuthProvider({ children }) {
           const restored = await restoreFirebaseFromSession(auth);
           if (restored) return;
         } catch {
-          // Session restore failed — middleware will handle re-auth if needed.
+          // Session restore failed — proxy.js will handle re-auth if needed.
         }
       }
 

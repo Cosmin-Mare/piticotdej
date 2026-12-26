@@ -4,11 +4,8 @@ import CmsImage from "@/components/CmsImage";
 import { fetchPageContentServer } from "@/lib/cms/page-content-server";
 import { getPublicConducereLeaders, getPublicMembriConsiliu } from "@/lib/cms/public-data";
 import { pageMetadata } from "@/lib/seo";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 export const metadata = pageMetadata("conducere");
-
-export const revalidate = REVALIDATE;
 
 export default async function Conducere() {
   const [leaders, councilFromDb, pageContent] = await Promise.all([
@@ -41,7 +38,7 @@ export default async function Conducere() {
                 ) : (
                   <div className="lead-avatar">{l.initials || l.name?.charAt(0)}</div>
                 )}
-                <h3>{l.name}</h3>
+                <h2 className="h3">{l.name}</h2>
                 <span className="tag">{l.role}</span>
                 <p>{l.desc || l.note}</p>
               </article>
@@ -79,8 +76,8 @@ export default async function Conducere() {
             <div className="ca-row ca-head">
               <span>Membru</span><span>Calitate</span><span>Reprezintă</span>
             </div>
-            {council.map((c) => (
-              <div key={c.role + c.name} className="ca-row">
+            {council.map((c, i) => (
+              <div key={`${c.role}-${c.name}-${i}`} className="ca-row">
                 <span className="ca-member">
                   {c.image ? (
                     <span className="ca-avatar">
@@ -105,7 +102,7 @@ export default async function Conducere() {
       <style dangerouslySetInnerHTML={{ __html: `
         .lead-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 36px; text-align: center; box-shadow: var(--shadow-xs); }
         .lead-avatar { width: 86px; height: 86px; border-radius: 50%; margin: 0 auto 18px; background: var(--clay-soft); color: var(--clay-deep); display: grid; place-items: center; font-family: var(--font-display); font-size: 1.9rem; font-weight: 500; }
-        .lead-card h3 { margin-bottom: 10px; }
+        .lead-card h2 { margin-bottom: 10px; }
         .lead-card .tag { margin-bottom: 16px; background: var(--clay-soft); color: var(--clay-deep); }
         .lead-card p { color: var(--ink-soft); margin: 0; font-size: 0.94rem; }
         .ca-table { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-xs); max-width: 900px; margin: 0 auto; }

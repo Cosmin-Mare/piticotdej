@@ -42,11 +42,15 @@ export async function generateMetadata() {
  */
 export default function RootLayout({ children }) {
   return (
-    <html lang="ro" className={`${fraunces.variable} ${jakarta.variable}`}>
+    <html
+      lang="ro"
+      // globals.css scrolls smoothly; this keeps page changes instant.
+      data-scroll-behavior="smooth"
+      className={`${fraunces.variable} ${jakarta.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://firebasestorage.googleapis.com" />
-        <link rel="preconnect" href="https://storage.googleapis.com" />
         <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com" />
+        <link rel="dns-prefetch" href="https://storage.googleapis.com" />
       </head>
       <body>{children}</body>
     </html>

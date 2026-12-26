@@ -3,11 +3,8 @@ import Icon from "@/components/Icon";
 import culture from "@/public/img/p7.jpg";
 import { fetchPageContentServer } from "@/lib/cms/page-content-server";
 import { pageMetadata } from "@/lib/seo";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 export const metadata = pageMetadata("activitati");
-
-export const revalidate = REVALIDATE;
 
 export default async function Activitati() {
   const { hero, domains, extrasHead, extras, eventsHead, events } = await fetchPageContentServer("activitati");
@@ -30,7 +27,7 @@ export default async function Activitati() {
             {domains.map((d, i) => (
               <article key={`${d.title}-${i}`} className="card reveal" style={{ transitionDelay: `${i * 50}ms` }}>
                 <div className={`ico ${d.tint}`}><Icon name={d.icon} /></div>
-                <h3>{d.title}</h3>
+                <h2 className="h3">{d.title}</h2>
                 <p style={{ color: "var(--ink-soft)", margin: 0 }}>{d.text}</p>
               </article>
             ))}

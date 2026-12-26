@@ -1,24 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Icon from "@/components/Icon";
-import { sanitizeFormNoteHtml } from "@/lib/sanitize";
 
-export default function ContactForm({ site, page }) {
+/** `formNoteHtml` arrives already sanitized: keep sanitize-html out of the browser bundle. */
+export default function ContactForm({ site, page, formNoteHtml }) {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-
-  const formNoteHtml = useMemo(
-    () =>
-      sanitizeFormNoteHtml(
-        (page.formNote || "").replace(
-          /politicii de confidențialitate/g,
-          '<a href="/gdpr">politicii de confidențialitate</a>'
-        )
-      ),
-    [page.formNote]
-  );
 
   async function handleSubmit(e) {
     e.preventDefault();

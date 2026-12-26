@@ -8,6 +8,8 @@ import { isSafeLinkHref } from "@/lib/url-validation";
 
 export default function RichTextEditor({ content, onChange, disabled }) {
   const editor = useEditor({
+    // Create the editor only in the browser, never while the page is prepared on the server.
+    immediatelyRender: false,
     extensions: [
       StarterKit.configure({
         heading: false,

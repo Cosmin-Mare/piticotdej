@@ -5,11 +5,8 @@ import classroom from "@/public/img/p13.jpg";
 import { fetchPageContentServer } from "@/lib/cms/page-content-server";
 import { getPublicGrupe, getPublicProgramZilnic } from "@/lib/cms/public-data";
 import { pageMetadata } from "@/lib/seo";
-import { REVALIDATE } from "@/lib/cms/isr";
 
 export const metadata = pageMetadata("program");
-
-export const revalidate = REVALIDATE;
 
 export default async function Program() {
   const [page, day, groups] = await Promise.all([
@@ -36,7 +33,7 @@ export default async function Program() {
             {page.progCards.map((c, i) => (
               <article key={`${c.title}-${i}`} className="prog-card reveal">
                 <div className={`ico ${c.tint}`}><Icon name={c.icon} /></div>
-                <h3>{c.title}</h3>
+                <h2 className="h3">{c.title}</h2>
                 <p className="prog-time">{c.time}</p>
                 <p>{c.text}</p>
               </article>

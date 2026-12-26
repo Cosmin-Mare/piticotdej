@@ -35,9 +35,12 @@ export default function AdminShell({ title, children, backHref }) {
   const pathname = usePathname();
   const [navOpen, setNavOpen] = useState(false);
 
-  useEffect(() => {
+  // Close the menu when the page changes.
+  const [navPath, setNavPath] = useState(pathname);
+  if (navPath !== pathname) {
+    setNavPath(pathname);
     setNavOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!navOpen) return undefined;
@@ -83,6 +86,8 @@ export default function AdminShell({ title, children, backHref }) {
             className="admin-logout"
             onClick={async () => {
               await fetch("/api/admin/session", { method: "DELETE" });
+              // A full reload on purpose: it clears everything the signed-in person had open.
+              // eslint-disable-next-line @next/next/no-location-assign-relative-destination
               window.location.href = "/admin/login";
             }}
           >

@@ -13,6 +13,7 @@ export default function PdfUpload({
   currentUrl,
   onChange,
   label = "Fișier PDF",
+  noFileText = "Niciun fișier.",
   where,
 }) {
   const inputRef = useRef(null);
@@ -75,7 +76,7 @@ export default function PdfUpload({
         </p>
       ) : (
         <p className="admin-pdf-current" style={{ color: "var(--ink-soft)" }}>
-          Niciun fișier — se va salva ca „{EMPTY_DOCUMENT_HREF}” pe site.
+          {noFileText}
         </p>
       )}
 
@@ -116,7 +117,7 @@ export default function PdfUpload({
       </div>
 
       <p className="admin-field-hint">
-        Încarcă un fișier PDF (max. 15 MB). Poți înlocui documentul oricând, sau îl poți șterge (rămâne link „{EMPTY_DOCUMENT_HREF}”).
+        Încarcă un fișier PDF (max. 15 MB). Îl poți înlocui sau șterge oricând.
       </p>
 
       {where && <FieldPreview where={where} />}

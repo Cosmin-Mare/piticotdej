@@ -20,7 +20,7 @@ Website and content management system for Grădinița Piticot, a kindergarten in
 ## How it works
 
 ```
-Browser ──► Next.js on Vercel (fra1)
+Browser ──► Next.js on Firebase App Hosting
               ├─ Public pages (ISR, revalidated on content change)
               ├─ Proxy (proxy.js): verifies the admin session cookie (jose)
               └─ API routes: session, contact form (rate-limited)
@@ -82,3 +82,14 @@ scripts/           seeding and user management
 ---
 
 Built by [Cosmin Mare](https://mare-cosmin.ro/en/).
+
+## Publishing
+
+The site runs on Firebase App Hosting in `europe-west4`. Pushing to GitHub does not publish it. From this folder:
+
+```bash
+firebase deploy --only apphosting:piticotdej --project piticotdej
+```
+
+It takes about five minutes. Server settings are in `apphosting.yaml`; the other values are in the Firebase console, under
+App Hosting > Settings, and in Secret Manager. Finished pages are shared through a Cloud Storage bucket (`cache-handler.cjs`), and an edit in the admin clears them. Google's CDN can show the old page for up to a minute after that.

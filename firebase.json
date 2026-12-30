@@ -23,5 +23,22 @@
   },
   "storage": {
     "rules": "storage.rules"
-  }
+  },
+  "apphosting": [
+    {
+      "backendId": "piticotdej",
+      "rootDir": "/",
+      "ignore": [
+        "node_modules",
+        ".git",
+        ".next",
+        "functions",
+        "scripts",
+        "tests",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        ".env*"
+      ]
+    }
+  ]
 }

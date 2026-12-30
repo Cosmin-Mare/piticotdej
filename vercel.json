@@ -4,8 +4,6 @@
     "fra1"
   ],
   "git": {
-    "deploymentEnabled": {
-      "firebase-migration": false
-    }
+    "deploymentEnabled": false
   }
 }

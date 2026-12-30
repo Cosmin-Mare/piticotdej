@@ -8,18 +8,10 @@ import {
   verifySession,
 } from "@/lib/auth";
 import { hasEditorAccess } from "@/lib/cms/constants";
-import { rateLimit } from "@/lib/rate-limit";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 const loginLimiter = rateLimit({ intervalMs: 15 * 60 * 1000, maxRequests: 20 });
 const sessionLimiter = rateLimit({ intervalMs: 60 * 1000, maxRequests: 60 });
-
-function clientIp(request) {
-  return (
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-    || request.headers.get("x-real-ip")
-    || "unknown"
-  );
-}
 
 export async function GET(request) {
   const ip = clientIp(request);

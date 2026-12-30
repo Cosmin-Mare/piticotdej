@@ -1,20 +1,12 @@
 import { NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
-import { rateLimit } from "@/lib/rate-limit";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 const contactLimiter = rateLimit({ intervalMs: 60 * 60 * 1000, maxRequests: 10 });
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX = { nume: 120, email: 254, tel: 40, subiect: 120, mesaj: 5000 };
-
-function clientIp(request) {
-  return (
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-    || request.headers.get("x-real-ip")
-    || "unknown"
-  );
-}
 
 function trimField(value, max) {
   if (typeof value !== "string") return "";
